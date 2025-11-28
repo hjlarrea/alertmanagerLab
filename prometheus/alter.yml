@@ -1,0 +1,12 @@
+groups:
+  - name: test-jira
+    rules:
+      - alert: TestAlertToJira
+        expr: vector(1)
+        for: 1m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Test alert to Jira from Prometheus lab"
+          description: "This is a synthetic alert fired from Prometheus running in docker-compose."

@@ -1,0 +1,33 @@
+global:
+  resolve_timeout: 5m
+
+templates:
+  - "/etc/alertmanager/templates/*.tmpl"
+
+route:
+  receiver: "default"
+  group_by: ["alertname", "instance"]
+  routes:
+    - matchers:
+        - team="test"
+      receiver: "jira-test"
+
+receivers:
+  - name: "default"
+    # You can leave this empty or send somewhere else for non-matching alerts
+    webhook_configs: []
+
+  - name: "jira-test"
+    jira_configs:
+      - send_resolved: true
+        api_url: 'https://yourJiraInstance.atlassian.net/rest/api/2/'
+        http_config:
+          basic_auth:
+            username: "JirasEmailGoesHere"
+            password: "JirasAPIKeyGoesHere"
+        project: 'PROJ'
+        issue_type: 'Bug'
+        labels:
+          - 'prometheus-alert'
+        summary: '{{ template "jira.issue.summary" . }}'
+        description: '{{ template "jira.issue.description" . }}'

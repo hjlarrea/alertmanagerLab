@@ -1,0 +1,25 @@
+{{ define "jira.issue.summary" }}
+
+"{{ .CommonAnnotations.summary }}"
+
+{{ end }}
+
+{{ define "jira.issue.description" }}
+Alert: {{ .CommonLabels.alertname }}
+
+Severity: {{ .CommonLabels.severity }}
+
+Instance: {{ .CommonLabels.instance }}
+
+Summary: {{ .CommonAnnotations.summary }}
+
+Description: {{ .CommonAnnotations.description }}
+
+Alerts:
+{{ range .Alerts }}
+  - StartsAt: {{ .StartsAt }}
+    EndsAt:   {{ .EndsAt }}
+    Labels:   {{ .Labels }}
+    Annotations: {{ .Annotations }}
+{{ end }}
+{{ end }}
